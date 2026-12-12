@@ -1,0 +1,41 @@
+name: Coletor de radiossondagens (S12)
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: sondagens
+  cancel-in-progress: false
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Coletar e publicar somente em sondagens-data
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -r sondagens "$RUNNER_TEMP/sondagens-code"
+          if git ls-remote --exit-code --heads origin sondagens-data; then
+            git fetch origin refs/heads/sondagens-data
+            git switch -c sondagens-data FETCH_HEAD
+          else
+            rc=$?
+            if [ "$rc" -ne 2 ]; then exit "$rc"; fi
+            git switch --orphan sondagens-data
+          fi
+          export SOND_DATA_DIR="$PWD"
+          python "$RUNNER_TEMP/sondagens-code/coletor.py"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data latest.json ausentes.json
+          git diff --cached --quiet || git commit -m "Atualizar radiossondagens S12"
+          git push origin HEAD:refs/heads/sondagens-data

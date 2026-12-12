@@ -1,0 +1,182 @@
+{
+  "82022": {
+    "nome": "SBBV Boa Vista",
+    "lat": 2.83,
+    "lon": -60.7,
+    "elev": 140
+  },
+  "82193": {
+    "nome": "SBBE Belém",
+    "lat": -1.38,
+    "lon": -48.48,
+    "elev": 16
+  },
+  "82332": {
+    "nome": "SBMN Manaus",
+    "lat": -3.15,
+    "lon": -59.98,
+    "elev": 84
+  },
+  "82400": {
+    "nome": "SBFN Fernando de Noronha",
+    "lat": -3.85,
+    "lon": -32.42,
+    "elev": 56
+  },
+  "82411": {
+    "nome": "SBTT Tabatinga",
+    "lat": -4.25,
+    "lon": -69.93,
+    "elev": 85
+  },
+  "82599": {
+    "nome": "SBNT Natal",
+    "lat": -5.91,
+    "lon": -35.25,
+    "elev": 52
+  },
+  "82705": {
+    "nome": "SBCZ Cruzeiro do Sul",
+    "lat": -7.63,
+    "lon": -72.67,
+    "elev": 194
+  },
+  "82824": {
+    "nome": "SBPV Porto Velho",
+    "lat": -8.77,
+    "lon": -63.92,
+    "elev": 95
+  },
+  "83208": {
+    "nome": "SBVH Vilhena",
+    "lat": -12.7,
+    "lon": -60.1,
+    "elev": 612
+  },
+  "83229": {
+    "nome": "SBSV Salvador",
+    "lat": -12.91,
+    "lon": -38.33,
+    "elev": 51
+  },
+  "83362": {
+    "nome": "SBCY Cuiabá",
+    "lat": -15.65,
+    "lon": -56.1,
+    "elev": 182
+  },
+  "83378": {
+    "nome": "SBBR Brasília",
+    "lat": -15.87,
+    "lon": -47.93,
+    "elev": 1061
+  },
+  "83554": {
+    "nome": "SBCR Corumbá",
+    "lat": -19,
+    "lon": -57.67,
+    "elev": 130
+  },
+  "83612": {
+    "nome": "SBCG Campo Grande",
+    "lat": -20.47,
+    "lon": -54.67,
+    "elev": 556
+  },
+  "83746": {
+    "nome": "SBGL Rio/Galeão",
+    "lat": -22.81,
+    "lon": -43.25,
+    "elev": 6
+  },
+  "83768": {
+    "nome": "SBLO Londrina",
+    "lat": -23.33,
+    "lon": -51.13,
+    "elev": 570
+  },
+  "83779": {
+    "nome": "SBMT São Paulo/Marte",
+    "lat": -23.51,
+    "lon": -46.63,
+    "elev": 722
+  },
+  "83827": {
+    "nome": "SBFI Foz do Iguaçu",
+    "lat": -25.52,
+    "lon": -54.58,
+    "elev": 180
+  },
+  "83840": {
+    "nome": "SBCT Curitiba",
+    "lat": -25.52,
+    "lon": -49.17,
+    "elev": 908
+  },
+  "83899": {
+    "nome": "SBFL Florianópolis",
+    "lat": -27.67,
+    "lon": -48.55,
+    "elev": 5
+  },
+  "83928": {
+    "nome": "SBUG Uruguaiana",
+    "lat": -29.78,
+    "lon": -57.03,
+    "elev": 78
+  },
+  "83971": {
+    "nome": "SBPA Porto Alegre",
+    "lat": -30,
+    "lon": -51.18,
+    "elev": 3
+  },
+  "85586": {
+    "nome": "SCSN Santo Domingo",
+    "lat": -33.65,
+    "lon": -71.62,
+    "elev": 77
+  },
+  "86218": {
+    "nome": "SGAS Assunção",
+    "lat": -25.25,
+    "lon": -57.52,
+    "elev": 101
+  },
+  "87047": {
+    "nome": "SASA Salta",
+    "lat": -24.85,
+    "lon": -65.48,
+    "elev": 1221
+  },
+  "87155": {
+    "nome": "SARE Resistencia",
+    "lat": -27.45,
+    "lon": -59.05,
+    "elev": 52
+  },
+  "87344": {
+    "nome": "SACO Córdoba",
+    "lat": -31.32,
+    "lon": -64.2,
+    "elev": 474
+  },
+  "87418": {
+    "nome": "SAME Mendoza",
+    "lat": -32.83,
+    "lon": -68.78,
+    "elev": 704
+  },
+  "87576": {
+    "nome": "SAEZ Ezeiza",
+    "lat": -34.82,
+    "lon": -58.53,
+    "elev": 20
+  },
+  "87623": {
+    "nome": "SAZR Santa Rosa",
+    "lat": -36.57,
+    "lon": -64.27,
+    "elev": 191
+  }
+}
