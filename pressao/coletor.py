@@ -235,6 +235,14 @@ def main():
     st = jload('latest.json', {}); lats = jload('latencias.json', [])
     run_i, lat_i = rodada_disponivel('icon', agora); run_g, lat_g = rodada_disponivel('gfs', agora); vis_i, vis_g = run_i, run_g
     log('ICON disponível:', run_i, lat_i, '| GFS disponível:', run_g, lat_g)
+    if not run_i:  # diagnóstico: mostra os nomes reais no servidor da DWD
+        try:
+            import re
+            for hh in ('00', '06', '12', '18'):
+                r = S.get(f'https://opendata.dwd.de/weather/nwp/icon/grib/{hh}/pmsl/', timeout=60)
+                nomes = re.findall(r'href="([^"]+\.bz2)"', r.text)
+                log(f'  DWD {hh}/pmsl HTTP {r.status_code}: {len(nomes)} arquivos;', nomes[:2], nomes[-1:] if nomes else '')
+        except Exception as e: log('  DWD listagem:', str(e)[:160])
     if run_i and st.get('icon', {}).get('rodada') == run_i and len(st['icon'].get('horas_validas', [])) == len(HORAS): run_i = None
     if run_g and st.get('gfs', {}).get('rodada') == run_g and len(st['gfs'].get('horas_validas', [])) == len(HORAS): run_g = None
     if not run_i and not run_g:
