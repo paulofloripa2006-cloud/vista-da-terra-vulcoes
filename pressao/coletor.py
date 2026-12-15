@@ -27,7 +27,8 @@ LAT = np.round(np.arange(16.0, -61.0 - 1e-9, -0.25), 2)
 LON = np.round(np.arange(-100.0, -20.0 + 1e-9, 0.25), 2)
 NIVEIS = list(range(960, 1052, 4))
 HORAS = list(range(0, 13))            # passos baixados por rodada (f000–f012)
-ICON_URL = 'https://opendata.dwd.de/weather/nwp/icon/grib/{hh}/{var}/icon_global_icosahedral_{tipo}_{run}_{f}_{VAR}.grib2.bz2'
+# estrutura nova da DWD (v1, 2026): .../v1/m/icon/p/{VAR}/r/{AAAA-MM-DD}T{HH}%3A00/s/PT{FFF}H00M.grib2 (sem compressão)
+ICON_URL = 'https://opendata.dwd.de/weather/nwp/v1/m/icon/p/{VAR}/r/{d}T{hh}%3A00/s/PT{f}H00M.grib2'
 GFS_URL = ('https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25_1hr.pl?dir=%2Fgfs.{d}%2F{hh}%2Fatmos&file=gfs.t{hh}z.pgrb2.0p25.f{f:03d}'
            '&var_PRMSL=on&lev_mean_sea_level=on&subregion=&toplat=17&leftlon=259&rightlon=341&bottomlat=-62')
 S = requests.Session(); S.headers['User-Agent'] = 'VistaDaTerra-pressao/0.1 (GitHub Actions; contato via repositorio)'
@@ -87,8 +88,12 @@ def xyz(lat, lon):
 
 
 # ---------------- ICON ----------------
-def icon_url(run, f, var='pmsl', tipo='single-level'):
-    return ICON_URL.format(hh=run[8:10], var=var, tipo=tipo, run=run, f=f'{f:03d}', VAR=var.upper())
+def icon_url(run, f, var='pmsl', tipo=''):
+    return ICON_URL.format(VAR=var.upper(), d=f'{run[:4]}-{run[4:6]}-{run[6:8]}', hh=run[8:10], f=f'{f:03d}')
+
+
+def desbz(b):
+    return bz2.decompress(b) if b[:3] == b'BZh' else b
 
 
 def icon_pesos(run, uuid):
@@ -101,9 +106,9 @@ def icon_pesos(run, uuid):
     t0 = time.time()
     cc = {}
     for v in ('clat', 'clon', 'hsurf'):
-        r = get(icon_url(run, 0, v, 'time-invariant').replace('_000_', '_'))
+        r = get(icon_url(run, 0, v))
         if r is None: raise RuntimeError('ICON: arquivo fixo ausente: ' + v)
-        cc[v], _ = grib_values(bz2.decompress(r.content))
+        cc[v], _ = grib_values(desbz(r.content))
     # CLAT/CLON vêm em graus (ou radianos em versões antigas)
     clat, clon = cc['clat'], cc['clon']
     if np.nanmax(np.abs(clat)) <= math.pi + 1e-6: clat, clon = np.degrees(clat), np.degrees(clon)
@@ -235,18 +240,6 @@ def main():
     st = jload('latest.json', {}); lats = jload('latencias.json', [])
     run_i, lat_i = rodada_disponivel('icon', agora); run_g, lat_g = rodada_disponivel('gfs', agora); vis_i, vis_g = run_i, run_g
     log('ICON disponível:', run_i, lat_i, '| GFS disponível:', run_g, lat_g)
-    if not run_i:  # diagnóstico: percorre a estrutura nova da DWD (v1) até achar arquivos
-        try:
-            import re
-            for var in ('PMSL', 'CLAT', 'HSURF'):
-                u = 'https://opendata.dwd.de/weather/nwp/v1/m/icon/p/' + var + '/r/2026-12-14T18%3A00/'
-                for nivel in range(6):
-                    r = S.get(u, timeout=60); hs_ = [h for h in re.findall(r'href="([^"]+)"', r.text) if h != '../']
-                    dirs = [h for h in hs_ if h.endswith('/')]; arqs = [h for h in hs_ if not h.endswith('/')]
-                    log('  DWD', u[44:], '→', len(hs_), 'itens; pastas', dirs[:6], '; arquivos', arqs[:3], arqs[-2:])
-                    if arqs or not dirs: break
-                    u += dirs[0]
-        except Exception as e: log('  DWD listagem:', str(e)[:160])
     if run_i and st.get('icon', {}).get('rodada') == run_i and len(st['icon'].get('horas_validas', [])) == len(HORAS): run_i = None
     if run_g and st.get('gfs', {}).get('rodada') == run_g and len(st['gfs'].get('horas_validas', [])) == len(HORAS): run_g = None
     if not run_i and not run_g:
@@ -262,7 +255,7 @@ def main():
             r = get(icon_url(run_i, f))
             if r is None: log('  ICON sem f%03d' % f); continue
             bytes_tot += len(r.content)
-            v, info = grib_values(bz2.decompress(r.content))
+            v, info = grib_values(desbz(r.content))
             if idx is None:
                 uuid = info.get('uuid') or 'sem-uuid'; idx, w, hs, recalc = icon_pesos(run_i, uuid)
             p = (v[idx] * w).sum(1).reshape(LAT.size, LON.size) / 100.0
