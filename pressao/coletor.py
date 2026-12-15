@@ -285,8 +285,6 @@ def main():
             prod, ps = produto(g, None, 'GFS 0,25° (NOAA)', run_g, f, {'interpolacao': 'grade nativa 0,25°'})
             jsave(f"gfs/{prod['valido_utc'][:13].replace('-', '').replace('T', '')}.json", prod); horas.append(prod['valido_utc'])
             for fi, (psi, pi) in campos_icon.items():
-                if pi['valido_utc'] == prod['valido_utc'] and f == 6:  # diagnóstico: campos brutos de uma hora
-                    np.savez_compressed(os.path.join(OUT, 'cache', 'diag_campos.npz'), icon=psi.astype(np.float32), gfs=g.astype(np.float32), hs=hs_icon.astype(np.float32) if hs_icon is not None else np.zeros(1))
                 if pi['valido_utc'] == prod['valido_utc']:
                     d = psi - ps; m = np.isfinite(d); mb = m & (hs_icon < 500) if hs_icon is not None else m
                     comp['icon_x_gfs'].append({'valido_utc': prod['valido_utc'], 'dif_media_hpa': round(float(d[m].mean()), 2),
@@ -295,6 +293,8 @@ def main():
                                                'pares': pareia(pi['centros'], prod['centros'], lim=500)})
         novo['gfs'] = {'rodada': run_g, 'latencia': lat_g, 'horas_validas': horas, 'mb_baixados': round(bytes_tot / 1048576, 2)}
     elif st.get('gfs'): novo['gfs'] = st['gfs']
+    try: os.remove(os.path.join(OUT, 'cache', 'diag_campos.npz'))
+    except Exception: pass
     # ---- registros ----
     for m, run, lat in (('icon', vis_i, lat_i), ('gfs', vis_g, lat_g)):
         if run and lat and not any(x['modelo'] == m and x['rodada'] == run for x in lats):
