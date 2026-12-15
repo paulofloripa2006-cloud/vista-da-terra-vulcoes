@@ -238,7 +238,14 @@ def main():
     if not run_i:  # diagnóstico: mostra os nomes reais no servidor da DWD
         try:
             import re
-            for u in ('https://opendata.dwd.de/weather/nwp/v1/', 'https://opendata.dwd.de/weather/nwp/v1/m/', 'https://opendata.dwd.de/weather/nwp/v1/m/icon/', 'https://opendata.dwd.de/weather/nwp/v1/m/icon/p/'):
+            B = 'https://opendata.dwd.de/weather/nwp/v1/m/icon/p/'
+            for u in (B + 'PMSL/', B + 'CLAT/', B + 'HSURF/'):
+                r = S.get(u, timeout=60); hs_ = re.findall(r'href="([^"]+)"', r.text); log('  DWD', u[44:], 'HTTP', r.status_code, hs_[:12])
+                for sub in [h for h in hs_ if h.endswith('/') and h != '../'][-1:]:
+                    r2 = S.get(u + sub, timeout=60); h2 = re.findall(r'href="([^"]+)"', r2.text); log('   ', sub, 'HTTP', r2.status_code, h2[:8], h2[-3:])
+                    for sub2 in [h for h in h2 if h.endswith('/') and h != '../'][-1:]:
+                        r3 = S.get(u + sub + sub2, timeout=60); h3 = re.findall(r'href="([^"]+)"', r3.text); log('     ', sub2, 'HTTP', r3.status_code, len(h3), h3[:6], h3[-3:])
+            for u in ():
                 r = S.get(u, timeout=60); log('  DWD', u[27:], 'HTTP', r.status_code, re.findall(r'href="([^"]+)"', r.text)[:40])
             for hh in ('18',):
                 r = S.get(f'https://opendata.dwd.de/weather/nwp/icon/grib/{hh}/pmsl/', timeout=60)
