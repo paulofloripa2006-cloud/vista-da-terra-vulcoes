@@ -23,17 +23,17 @@ import eccodes
 UTC = dt.timezone.utc
 OUT = os.environ.get('PRESSAO_DATA_DIR', '.')
 # grade de destino (América do Sul + oceanos vizinhos), 0,25°
-LAT = np.round(np.arange(16.0, -61.0 - 1e-9, -0.25), 2)
-LON = np.round(np.arange(-100.0, -20.0 + 1e-9, 0.25), 2)
+LAT = np.round(np.arange(16.0, -63.0 - 1e-9, -0.25), 2)
+LON = np.round(np.arange(-130.0, 0.0 + 1e-9, 0.25), 2)   # cobre a tela inteira da live (mapa reto, opção B)
 NIVEIS = list(range(960, 1052, 4))
 HORAS = list(range(0, 19))            # passos baixados por rodada (f000–f018): margem para uma rodada atrasada ou um agendamento perdido
 # estrutura nova da DWD (v1, 2026): .../v1/m/icon/p/{VAR}/r/{AAAA-MM-DD}T{HH}%3A00/s/PT{FFF}H00M.grib2 (sem compressão)
 ICON_URL = 'https://opendata.dwd.de/weather/nwp/v1/m/icon/p/{VAR}/r/{d}T{hh}%3A00/s/PT{f}H00M.grib2'
 GFS_URL = ('https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25_1hr.pl?dir=%2Fgfs.{d}%2F{hh}%2Fatmos&file=gfs.t{hh}z.pgrb2.0p25.f{f:03d}'
-           '&var_PRMSL=on&lev_mean_sea_level=on&subregion=&toplat=17&leftlon=259&rightlon=341&bottomlat=-62')
+           '&var_PRMSL=on&lev_mean_sea_level=on&subregion=&toplat=17&leftlon=229&rightlon=360&bottomlat=-64')
 S = requests.Session(); S.headers['User-Agent'] = 'VistaDaTerra-pressao/0.1 (GitHub Actions; contato via repositorio)'
 LOG = []
-VERSAO = 'F0.6'
+VERSAO = 'F0.7'
 
 
 def log(*a):
@@ -250,7 +250,7 @@ def main():
     if run_g and st.get('gfs', {}).get('rodada') == run_g and len(st['gfs'].get('horas_validas', [])) == len(HORAS) and st.get('versao') == VERSAO: run_g = None
     if not run_i and not run_g:
         log('nada novo — sai sem baixar nada'); return 0
-    novo = {'versao': VERSAO, 'gerado_utc': agora.strftime('%Y-%m-%dT%H:%MZ'), 'fase': '0 (teste; nenhuma live lê este arquivo)', 'grade': '0,25° 16N–61S / 100W–20W'}
+    novo = {'versao': VERSAO, 'gerado_utc': agora.strftime('%Y-%m-%dT%H:%MZ'), 'fase': '0 (teste; nenhuma live lê este arquivo)', 'grade': '0,25° 16N–63S / 130W–0°'}
     comp = {'icon_x_gfs': [], 'icon_x_grossa': []}
     campos_icon = {}
     # ---- ICON ----
