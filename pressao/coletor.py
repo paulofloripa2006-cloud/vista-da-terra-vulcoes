@@ -235,22 +235,17 @@ def main():
     st = jload('latest.json', {}); lats = jload('latencias.json', [])
     run_i, lat_i = rodada_disponivel('icon', agora); run_g, lat_g = rodada_disponivel('gfs', agora); vis_i, vis_g = run_i, run_g
     log('ICON disponível:', run_i, lat_i, '| GFS disponível:', run_g, lat_g)
-    if not run_i:  # diagnóstico: mostra os nomes reais no servidor da DWD
+    if not run_i:  # diagnóstico: percorre a estrutura nova da DWD (v1) até achar arquivos
         try:
             import re
-            B = 'https://opendata.dwd.de/weather/nwp/v1/m/icon/p/'
-            for u in (B + 'PMSL/', B + 'CLAT/', B + 'HSURF/'):
-                r = S.get(u, timeout=60); hs_ = re.findall(r'href="([^"]+)"', r.text); log('  DWD', u[44:], 'HTTP', r.status_code, hs_[:12])
-                for sub in [h for h in hs_ if h.endswith('/') and h != '../'][-1:]:
-                    r2 = S.get(u + sub, timeout=60); h2 = re.findall(r'href="([^"]+)"', r2.text); log('   ', sub, 'HTTP', r2.status_code, h2[:8], h2[-3:])
-                    for sub2 in [h for h in h2 if h.endswith('/') and h != '../'][-1:]:
-                        r3 = S.get(u + sub + sub2, timeout=60); h3 = re.findall(r'href="([^"]+)"', r3.text); log('     ', sub2, 'HTTP', r3.status_code, len(h3), h3[:6], h3[-3:])
-            for u in ():
-                r = S.get(u, timeout=60); log('  DWD', u[27:], 'HTTP', r.status_code, re.findall(r'href="([^"]+)"', r.text)[:40])
-            for hh in ('18',):
-                r = S.get(f'https://opendata.dwd.de/weather/nwp/icon/grib/{hh}/pmsl/', timeout=60)
-                nomes = re.findall(r'href="([^"]+\.bz2)"', r.text)
-                log(f'  DWD {hh}/pmsl HTTP {r.status_code}: {len(nomes)} arquivos;', nomes[:2], nomes[-1:] if nomes else '')
+            for var in ('PMSL', 'CLAT', 'HSURF'):
+                u = 'https://opendata.dwd.de/weather/nwp/v1/m/icon/p/' + var + '/r/2026-12-14T18%3A00/'
+                for nivel in range(6):
+                    r = S.get(u, timeout=60); hs_ = [h for h in re.findall(r'href="([^"]+)"', r.text) if h != '../']
+                    dirs = [h for h in hs_ if h.endswith('/')]; arqs = [h for h in hs_ if not h.endswith('/')]
+                    log('  DWD', u[44:], '→', len(hs_), 'itens; pastas', dirs[:6], '; arquivos', arqs[:3], arqs[-2:])
+                    if arqs or not dirs: break
+                    u += dirs[0]
         except Exception as e: log('  DWD listagem:', str(e)[:160])
     if run_i and st.get('icon', {}).get('rodada') == run_i and len(st['icon'].get('horas_validas', [])) == len(HORAS): run_i = None
     if run_g and st.get('gfs', {}).get('rodada') == run_g and len(st['gfs'].get('horas_validas', [])) == len(HORAS): run_g = None
