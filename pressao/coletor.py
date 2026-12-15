@@ -33,7 +33,7 @@ GFS_URL = ('https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25_1hr.pl?dir=%2Fg
            '&var_PRMSL=on&lev_mean_sea_level=on&subregion=&toplat=17&leftlon=259&rightlon=341&bottomlat=-62')
 S = requests.Session(); S.headers['User-Agent'] = 'VistaDaTerra-pressao/0.1 (GitHub Actions; contato via repositorio)'
 LOG = []
-VERSAO = 'F0.2'
+VERSAO = 'F0.3'
 
 
 def log(*a):
@@ -272,6 +272,7 @@ def main():
             comp['icon_x_grossa'].append({'valido_utc': prod['valido_utc'], 'pares': pareia(prod['centros'], grossa(ps))})
     elif st.get('icon'): novo['icon'] = st['icon']
     # ---- GFS (reserva + comparação) ----
+    hs_icon = hs if run_i else None
     if run_g:
         os.makedirs(os.path.join(OUT, 'gfs'), exist_ok=True)
         bytes_tot = 0; horas = []
@@ -283,9 +284,11 @@ def main():
             jsave(f"gfs/{prod['valido_utc'][:13].replace('-', '').replace('T', '')}.json", prod); horas.append(prod['valido_utc'])
             for fi, (psi, pi) in campos_icon.items():
                 if pi['valido_utc'] == prod['valido_utc']:
-                    d = psi - ps; m = np.isfinite(d)
+                    d = psi - ps; m = np.isfinite(d); mb = m & (hs_icon < 500) if hs_icon is not None else m
                     comp['icon_x_gfs'].append({'valido_utc': prod['valido_utc'], 'dif_media_hpa': round(float(d[m].mean()), 2),
-                                               'rms_hpa': round(float(np.sqrt((d[m] ** 2).mean())), 2), 'pares': pareia(pi['centros'], prod['centros'])})
+                                               'rms_hpa': round(float(np.sqrt((d[m] ** 2).mean())), 2),
+                                               'rms_abaixo_500m_hpa': round(float(np.sqrt((d[mb] ** 2).mean())), 2),
+                                               'pares': pareia(pi['centros'], prod['centros'], lim=500)})
         novo['gfs'] = {'rodada': run_g, 'latencia': lat_g, 'horas_validas': horas, 'mb_baixados': round(bytes_tot / 1048576, 2)}
     elif st.get('gfs'): novo['gfs'] = st['gfs']
     # ---- registros ----
