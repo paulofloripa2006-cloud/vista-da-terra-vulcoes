@@ -33,6 +33,7 @@ GFS_URL = ('https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25_1hr.pl?dir=%2Fg
            '&var_PRMSL=on&lev_mean_sea_level=on&subregion=&toplat=17&leftlon=259&rightlon=341&bottomlat=-62')
 S = requests.Session(); S.headers['User-Agent'] = 'VistaDaTerra-pressao/0.1 (GitHub Actions; contato via repositorio)'
 LOG = []
+VERSAO = 'F0.2'
 
 
 def log(*a):
@@ -145,7 +146,8 @@ def andes_suave(p, hs):
 
 def isobaras(p, hs):
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-    fig = plt.figure(); cs = plt.contour(LON, LAT, p, levels=NIVEIS); plt.close(fig)
+    q = p if hs is None else np.where(hs > 2000, np.nan, p)  # linhas interrompidas sobre terreno > 2000 m
+    fig = plt.figure(); cs = plt.contour(LON, LAT, q, levels=NIVEIS); plt.close(fig)
     out = []
     for lev, segs in zip(cs.levels, cs.allsegs):
         L = []
@@ -156,22 +158,24 @@ def isobaras(p, hs):
     return out
 
 
-def centros(p, hs, raio_cel=16, prom=2.0, anel=32):
-    """Extremos locais numa janela de ~8° (raio 4°), com proeminência ≥ 2 hPa sobre a borda de um quadro de ~16° (altas são largas); fora de terreno > 1500 m."""
+def centros(p, hs, raio_cel=24, anel=32):
+    """Extremos locais numa janela de ~12° (raio 6°); proeminência sobre a borda de um quadro de ~16°:
+    ≥ 2,5 hPa fora dos trópicos e ≥ 4 hPa entre 15°S e 15°N (onde a maré de pressão cria extremos fracos);
+    nada sobre terreno > 1000 m nem a menos de 1° da borda da grade; um centro por sistema (separação ≥ 6°)."""
     out = []
     for tipo, filt, sgn in (('A', maximum_filter, 1), ('B', minimum_filter, -1)):
         ext = filt(p, size=2 * raio_cel + 1, mode='nearest') == p
         for i, j in zip(*np.nonzero(ext)):
-            if i < 2 or j < 2 or i > LAT.size - 3 or j > LON.size - 3: continue
-            if hs is not None and hs[i, j] > 1500: continue
-            i0, i1, j0, j1 = max(0, i - anel), min(LAT.size, i + anel + 1), max(0, j - anel), min(LON.size, j + anel + 1)  # anel de ~8°: altas são largas
+            if i < 4 or j < 4 or i > LAT.size - 5 or j > LON.size - 5: continue
+            if hs is not None and hs[i, j] > 1000: continue
+            i0, i1, j0, j1 = max(0, i - anel), min(LAT.size, i + anel + 1), max(0, j - anel), min(LON.size, j + anel + 1)
             bloco = p[i0:i1, j0:j1]; borda = np.r_[bloco[0], bloco[-1], bloco[:, 0], bloco[:, -1]]
+            prom = 4.0 if abs(LAT[i]) < 15 else 2.5
             if sgn * (p[i, j] - borda.mean()) < prom: continue
             out.append({'tipo': tipo, 'lat': float(LAT[i]), 'lon': float(LON[j]), 'hpa': round(float(p[i, j]), 1)})
-    # um centro por sistema: remove repetidos a < 3°
     final = []
     for c in sorted(out, key=lambda c: -abs(c['hpa'] - 1013)):
-        if not any(c['tipo'] == q['tipo'] and abs(c['lat'] - q['lat']) < 3 and abs(c['lon'] - q['lon']) < 3 for q in final): final.append(c)
+        if not any(c['tipo'] == q['tipo'] and abs(c['lat'] - q['lat']) < 6 and abs(c['lon'] - q['lon']) < 6 for q in final): final.append(c)
     return final
 
 
@@ -240,11 +244,11 @@ def main():
     st = jload('latest.json', {}); lats = jload('latencias.json', [])
     run_i, lat_i = rodada_disponivel('icon', agora); run_g, lat_g = rodada_disponivel('gfs', agora); vis_i, vis_g = run_i, run_g
     log('ICON disponível:', run_i, lat_i, '| GFS disponível:', run_g, lat_g)
-    if run_i and st.get('icon', {}).get('rodada') == run_i and len(st['icon'].get('horas_validas', [])) == len(HORAS): run_i = None
-    if run_g and st.get('gfs', {}).get('rodada') == run_g and len(st['gfs'].get('horas_validas', [])) == len(HORAS): run_g = None
+    if run_i and st.get('icon', {}).get('rodada') == run_i and len(st['icon'].get('horas_validas', [])) == len(HORAS) and st.get('versao') == VERSAO: run_i = None
+    if run_g and st.get('gfs', {}).get('rodada') == run_g and len(st['gfs'].get('horas_validas', [])) == len(HORAS) and st.get('versao') == VERSAO: run_g = None
     if not run_i and not run_g:
         log('nada novo — sai sem baixar nada'); return 0
-    novo = {'gerado_utc': agora.strftime('%Y-%m-%dT%H:%MZ'), 'fase': '0 (teste; nenhuma live lê este arquivo)', 'grade': '0,25° 16N–61S / 100W–20W'}
+    novo = {'versao': VERSAO, 'gerado_utc': agora.strftime('%Y-%m-%dT%H:%MZ'), 'fase': '0 (teste; nenhuma live lê este arquivo)', 'grade': '0,25° 16N–61S / 100W–20W'}
     comp = {'icon_x_gfs': [], 'icon_x_grossa': []}
     campos_icon = {}
     # ---- ICON ----
@@ -308,7 +312,7 @@ def main():
             ps, prod = campos_icon[alvo]
             fig, ax = plt.subplots(figsize=(9, 9), dpi=90)
             if hs is not None: ax.contourf(LON, LAT, hs, levels=[-500, 0.5, 500, 1500, 3000, 7000], colors=['#cfe3f5', '#e8e2c8', '#d8c9a0', '#b9a37a', '#8f7a5a'])
-            cs = ax.contour(LON, LAT, ps, levels=NIVEIS, colors='k', linewidths=.7); ax.clabel(cs, fmt='%d', fontsize=7)
+            cs = ax.contour(LON, LAT, np.where(hs > 2000, np.nan, ps) if hs is not None else ps, levels=NIVEIS, colors='k', linewidths=.7); ax.clabel(cs, fmt='%d', fontsize=7)
             for c in prod['centros']: ax.text(c['lon'], c['lat'], c['tipo'] + '\n%.0f' % c['hpa'], color='b' if c['tipo'] == 'A' else 'r', ha='center', va='center', fontsize=11, weight='bold')
             ax.set_title(f"ICON (DWD) rodada {run_i[8:]}Z {run_i[6:8]}/{run_i[4:6]} • válido {prod['valido_utc']} • teste Fase 0", fontsize=10)
             ax.set_aspect(1 / math.cos(math.radians(22))); fig.tight_layout(); fig.savefig(os.path.join(OUT, 'preview.png')); plt.close(fig)
