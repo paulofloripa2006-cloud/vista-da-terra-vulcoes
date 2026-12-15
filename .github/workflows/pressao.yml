@@ -1,0 +1,50 @@
+name: Coletor de pressão ICON/GFS (Fase 0 - teste)
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'pressao/**'
+      - '.github/workflows/pressao.yml'
+permissions:
+  contents: write
+concurrency:
+  group: pressao
+  cancel-in-progress: false
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependências
+        run: pip install --quiet numpy scipy matplotlib requests eccodes
+      - name: Coletar e publicar somente em pressao-data (um único commit, sem crescer o histórico)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -r pressao "$RUNNER_TEMP/pressao-code"
+          if git ls-remote --exit-code --heads origin pressao-data; then
+            git fetch origin refs/heads/pressao-data
+            git switch -c pressao-data FETCH_HEAD
+          else
+            rc=$?
+            if [ "$rc" -ne 2 ]; then exit "$rc"; fi
+            git switch --orphan pressao-data
+          fi
+          export PRESSAO_DATA_DIR="$PWD"
+          python "$RUNNER_TEMP/pressao-code/coletor.py"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --quiet --orphan pressao-novo
+          git add -A
+          if [ "$(git write-tree)" = "$(git rev-parse -q --verify 'FETCH_HEAD^{tree}' || true)" ]; then echo "sem mudanças"; exit 0; fi
+          git commit --quiet -m "Pressão ao nível do mar (ICON/GFS) - Fase 0"
+          git push --force origin HEAD:refs/heads/pressao-data
