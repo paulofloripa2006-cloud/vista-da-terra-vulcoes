@@ -1,0 +1,50 @@
+name: Coletor de vento 10 m ICON (live Norte e Nordeste)
+on:
+  schedule:
+    - cron: '12,42 * * * *'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'vento/**'
+      - '.github/workflows/vento.yml'
+permissions:
+  contents: write
+concurrency:
+  group: vento
+  cancel-in-progress: false
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependências
+        run: pip install --quiet numpy scipy requests eccodes
+      - name: Coletar e publicar somente em vento-data (um único commit, sem crescer o histórico)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -r vento "$RUNNER_TEMP/vento-code"
+          if git ls-remote --exit-code --heads origin vento-data; then
+            git fetch origin refs/heads/vento-data
+            git switch -c vento-data FETCH_HEAD
+          else
+            rc=$?
+            if [ "$rc" -ne 2 ]; then exit "$rc"; fi
+            git switch --orphan vento-data
+          fi
+          export VENTO_DATA_DIR="$PWD"
+          python "$RUNNER_TEMP/vento-code/coletor.py"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --quiet --orphan vento-novo
+          git add -A
+          if [ "$(git write-tree)" = "$(git rev-parse -q --verify 'FETCH_HEAD^{tree}' || true)" ]; then echo "sem mudanças"; exit 0; fi
+          git commit --quiet -m "Coletor de vento 10 m ICON (live Norte e Nordeste)"
+          git push --force origin HEAD:refs/heads/vento-data
