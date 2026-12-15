@@ -238,7 +238,9 @@ def main():
     if not run_i:  # diagnóstico: mostra os nomes reais no servidor da DWD
         try:
             import re
-            for hh in ('00', '06', '12', '18'):
+            for u in ('https://opendata.dwd.de/weather/nwp/', 'https://opendata.dwd.de/weather/nwp/icon/', 'https://opendata.dwd.de/weather/nwp/icon/grib/', 'https://opendata.dwd.de/weather/nwp/icon/grib/18/'):
+                r = S.get(u, timeout=60); log('  DWD', u[27:], 'HTTP', r.status_code, re.findall(r'href="([^"]+)"', r.text)[:40])
+            for hh in ('18',):
                 r = S.get(f'https://opendata.dwd.de/weather/nwp/icon/grib/{hh}/pmsl/', timeout=60)
                 nomes = re.findall(r'href="([^"]+\.bz2)"', r.text)
                 log(f'  DWD {hh}/pmsl HTTP {r.status_code}: {len(nomes)} arquivos;', nomes[:2], nomes[-1:] if nomes else '')
