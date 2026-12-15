@@ -33,7 +33,7 @@ GFS_URL = ('https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25_1hr.pl?dir=%2Fg
            '&var_PRMSL=on&lev_mean_sea_level=on&subregion=&toplat=17&leftlon=259&rightlon=341&bottomlat=-62')
 S = requests.Session(); S.headers['User-Agent'] = 'VistaDaTerra-pressao/0.1 (GitHub Actions; contato via repositorio)'
 LOG = []
-VERSAO = 'F0.4'
+VERSAO = 'F0.5'
 
 
 def log(*a):
@@ -130,10 +130,12 @@ def gfs_campo(run, f):
     if r is None or len(r.content) < 1000: return None, 0
     v, info = grib_values(r.content)
     la, lo = info['lats'], info['lons']; lo = np.where(lo > 180, lo - 360, lo)
-    ula, ulo = np.unique(la)[::-1], np.unique(lo)
-    g = v.reshape(ula.size, ulo.size) / 100.0
-    ia = np.searchsorted(-ula, -LAT); io_ = np.searchsorted(ulo, LON)
-    return g[np.ix_(np.clip(ia, 0, ula.size - 1), np.clip(io_, 0, ulo.size - 1))], len(r.content)
+    nj, ni = np.unique(la).size, np.unique(lo).size
+    g = v.reshape(nj, ni) / 100.0; rl = la.reshape(nj, ni)[:, 0]; cl = lo.reshape(nj, ni)[0]
+    o = np.argsort(-rl); g, rl = g[o], rl[o]            # linhas de norte para sul, qualquer que seja a varredura do arquivo
+    oc = np.argsort(cl); g, cl = g[:, oc], cl[oc]
+    ia = np.searchsorted(-rl, -LAT); io_ = np.searchsorted(cl, LON)
+    return g[np.ix_(np.clip(ia, 0, nj - 1), np.clip(io_, 0, ni - 1))], len(r.content)
 
 
 # ---------------- produtos ----------------
