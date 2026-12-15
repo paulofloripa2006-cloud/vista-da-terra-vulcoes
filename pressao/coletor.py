@@ -52,11 +52,16 @@ def jsave(p, o):
 def get(url, tries=3, head=False):
     for k in range(tries):
         try:
-            r = (S.head if head else S.get)(url, timeout=120)
-            if r.status_code == 200: return r
+            if head:  # alguns servidores recusam HEAD: pede só o 1º byte
+                r = S.get(url, timeout=60, headers={'Range': 'bytes=0-0'}, stream=True); r.close()
+                if r.status_code in (200, 206): return r
+            else:
+                r = S.get(url, timeout=120)
+                if r.status_code == 200: return r
             if r.status_code == 404: return None
+            log('  HTTP', r.status_code, url.split('/')[-1][:90])
         except Exception as e:
-            log('  rede:', e)
+            log('  rede:', str(e)[:160])
         time.sleep(5 * (k + 1))
     return None
 
