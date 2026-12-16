@@ -91,3 +91,20 @@ jobs:
         run: |
           echo "Coletor terminou com codigo ${{ steps.coleta.outputs.codigo }} (JSON valido publicado com o erro registrado, exceto codigo 2)."
           exit 1
+
+  # Job independente (16/12/2026): o agendamento próprio dos coletores GFS (Sul e Sudeste) não está
+  # disparando no GitHub; este workflow dispara com regularidade, então aproveita para acioná-los.
+  # Não toca o job vaac nem os dados do VAAC. Os coletores GFS ignoram rodada já publicada.
+  disparo-gfs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Acionar coletores GFS Sul e Sudeste
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh workflow run gfs-sudeste.yml --ref main || echo "falha ao acionar Sudeste"
+          gh workflow run gfs-sul.yml --ref main || echo "falha ao acionar Sul"
