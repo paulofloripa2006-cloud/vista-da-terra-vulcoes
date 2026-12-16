@@ -1,0 +1,49 @@
+name: Coletor GFS NOAA (Chuva Sul)
+on:
+  schedule:
+    - cron: '27 * * * *'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'gfs_sul/**'
+      - '.github/workflows/gfs-sul.yml'
+permissions:
+  contents: write
+concurrency:
+  group: gfs-sul
+  cancel-in-progress: false
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependências
+        run: pip install --quiet numpy requests eccodes && python -c "import eccodes;print('eccodes',eccodes.__version__)"
+      - name: Coletar e publicar somente em gfs-sul-data (um único commit, sem crescer o histórico)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -r gfs_sul "$RUNNER_TEMP/gfs-code"
+          if git ls-remote --exit-code --heads origin gfs-sul-data; then
+            git fetch origin refs/heads/gfs-sul-data
+            git switch -c gfs-sul-data FETCH_HEAD
+          else
+            rc=$?
+            if [ "$rc" -ne 2 ]; then exit "$rc"; fi
+            git switch --orphan gfs-sul-data
+          fi
+          python "$RUNNER_TEMP/gfs-code/coletor_gfs.py" --out "$PWD"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --quiet --orphan gfs-novo
+          git add -A
+          if [ "$(git write-tree)" = "$(git rev-parse -q --verify 'FETCH_HEAD^{tree}' || true)" ]; then echo "sem mudanças"; exit 0; fi
+          git commit --quiet -m "GFS NOAA regional Sul"
+          git push --force origin HEAD:refs/heads/gfs-sul-data
