@@ -58,7 +58,8 @@ def decode(blob,c,h):
     import eccodes as ec
     target_lat=np.repeat(np.arange(SOUTH,NORTH+.01,STEP),NX)
     target_lon=np.tile(np.arange(WEST,EAST+.01,STEP),NY)
-    inv={v:k for k,v in PARAM.items()};out={}
+    inv={v:k for k,v in PARAM.items()};inv[(0,7,192)]='LFTX'  # NCEP codifica LFTX (surface lifted index) como 0/7/192 (tabela local); 4LFTX é 0/7/193 e não entra
+    out={}
     with tempfile.TemporaryFile() as f:
         f.write(blob);f.seek(0)
         while (g:=ec.codes_grib_new_from_file(f)) is not None:
