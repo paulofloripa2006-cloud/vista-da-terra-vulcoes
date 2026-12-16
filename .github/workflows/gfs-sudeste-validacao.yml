@@ -1,0 +1,24 @@
+name: Validação pontual GFS público x Open-Meteo (manual, 4 consultas)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install --quiet numpy requests eccodes
+      - name: Baixar a grade publicada
+        run: |
+          git fetch origin refs/heads/gfs-sudeste-data && mkdir dados && git --work-tree=dados checkout FETCH_HEAD -- . && ls dados | head -3
+      - name: Repetição da mesma rodada (não deve baixar nada)
+        run: python gfs_sudeste/coletor_gfs.py --out dados
+      - name: Comparação (4 consultas ao Open-Meteo, autorizadas)
+        run: python gfs_sudeste/validar_completo.py dados --autorizar-consulta > comparacao.json && cat comparacao.json
+      - uses: actions/upload-artifact@v4
+        with: {name: comparacao, path: comparacao.json}
