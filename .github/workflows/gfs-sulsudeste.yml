@@ -1,0 +1,49 @@
+name: Coletor GFS NOAA (Granizo Sul + Sudeste, grade comum)
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'gfs_sulsudeste/**'
+      - '.github/workflows/gfs-sulsudeste.yml'
+permissions:
+  contents: write
+concurrency:
+  group: gfs-sulsudeste
+  cancel-in-progress: false
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependências
+        run: pip install --quiet numpy requests eccodes && python -c "import eccodes;print('eccodes',eccodes.__version__)"
+      - name: Coletar e publicar somente em gfs-sulsudeste-data (um único commit, sem crescer o histórico)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -r gfs_sulsudeste "$RUNNER_TEMP/gfs-code"
+          if git ls-remote --exit-code --heads origin gfs-sulsudeste-data; then
+            git fetch origin refs/heads/gfs-sulsudeste-data
+            git switch -c gfs-sulsudeste-data FETCH_HEAD
+          else
+            rc=$?
+            if [ "$rc" -ne 2 ]; then exit "$rc"; fi
+            git switch --orphan gfs-sulsudeste-data
+          fi
+          python "$RUNNER_TEMP/gfs-code/coletor_gfs.py" --out "$PWD"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --quiet --orphan gfs-novo
+          git add -A
+          if [ "$(git write-tree)" = "$(git rev-parse -q --verify 'FETCH_HEAD^{tree}' || true)" ]; then echo "sem mudanças"; exit 0; fi
+          git commit --quiet -m "GFS NOAA grade comum Sul+Sudeste"
+          git push --force origin HEAD:refs/heads/gfs-sulsudeste-data
