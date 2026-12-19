@@ -7,6 +7,6 @@
   "divisa_ativa": false,
   "divisa_lat": -24.5,
   "divisa_km": 50,
-  "cota_diaria_openmeteo": { "SUL": 20000, "SUDESTE": 20000 },
+  "cota_diaria_openmeteo": { "SUL": 70000, "SUDESTE": 70000 },
   "grade_validade_min": 90
 }
