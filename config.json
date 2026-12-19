@@ -1,0 +1,12 @@
+{
+  "modelos_ativo": false,
+  "celulas_openmeteo": 40,
+  "celulas_modelos": 100,
+  "quadrado_graus": 2,
+  "vagas_por_quadrado": 3,
+  "divisa_ativa": false,
+  "divisa_lat": -24.5,
+  "divisa_km": 50,
+  "cota_diaria_openmeteo": { "SUL": 20000, "SUDESTE": 20000 },
+  "grade_validade_min": 90
+}
