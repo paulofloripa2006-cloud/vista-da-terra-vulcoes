@@ -1,0 +1,49 @@
+name: Coletor METAR (Granizo Sul + Sudeste, reserva do IEM)
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'metar/**'
+      - '.github/workflows/metar.yml'
+permissions:
+  contents: write
+concurrency:
+  group: metar
+  cancel-in-progress: false
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependências
+        run: pip install --quiet requests
+      - name: Coletar e publicar somente em metar-data (um único commit, sem crescer o histórico)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -r metar "$RUNNER_TEMP/metar-code"
+          if git ls-remote --exit-code --heads origin metar-data; then
+            git fetch origin refs/heads/metar-data
+            git switch -c metar-data FETCH_HEAD
+          else
+            rc=$?
+            if [ "$rc" -ne 2 ]; then exit "$rc"; fi
+            git switch --orphan metar-data
+          fi
+          python "$RUNNER_TEMP/metar-code/coletor_metar.py" --out "$PWD"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --quiet --orphan metar-novo
+          git add -A
+          if [ "$(git write-tree)" = "$(git rev-parse -q --verify 'FETCH_HEAD^{tree}' || true)" ]; then echo "sem mudanças"; exit 0; fi
+          git commit --quiet -m "METAR Sul+Sudeste"
+          git push --force origin HEAD:refs/heads/metar-data
