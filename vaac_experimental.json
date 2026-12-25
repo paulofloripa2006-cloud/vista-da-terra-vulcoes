@@ -4,45 +4,86 @@
    "advisory": {
     "ashEmissionEndedReported": false,
     "bulletinBBB": null,
-    "bulletinGeneratedUtc": "2026-12-25T10:46:30Z",
-    "bulletinId": "A_LUXX22KNES251044_C_KNES_20261225104630.xml",
+    "bulletinGeneratedUtc": "2026-12-25T20:04:24Z",
+    "bulletinId": "A_LUXX22KNES252002_C_KNES_20261225200424.xml",
     "centre": "WASHINGTON",
-    "eruptionDetailsRaw": "NEW VA EMS",
-    "expiresAtUtc": "2026-12-25T19:44:00Z",
+    "eruptionDetailsRaw": "VA CLD OBSD",
+    "expiresAtUtc": "2026-12-26T05:02:00Z",
     "expiryFallback": false,
-    "fetchedUtc": "2026-12-25T15:11:05Z",
+    "fetchedUtc": "2026-12-25T20:51:35Z",
     "forecastsIgnored": 3,
     "infoSource": "GOES-19. NWP MODELS.",
-    "issueUtc": "2026-12-25T10:44:00Z",
+    "issueUtc": "2026-12-25T20:02:00Z",
     "nextAdvisoryNilReason": null,
     "nextAdvisoryQualifier": "before",
     "nextAdvisoryState": "programado",
-    "nextAdvisoryUtc": "2026-12-25T16:44:00Z",
+    "nextAdvisoryUtc": "2026-12-26T02:02:00Z",
     "noFurtherAdvisoryScheduled": false,
-    "number": "2026/480",
-    "observationUtc": "2026-12-25T10:26:00Z",
-    "remarksRaw": "VA PLUME DETECTED ON STLT MOVG NE OF SUMMIT. NO CHG FCST TO MDL WINDS AT FL FCST 6 HR. ...KONON",
-    "replaces": "WASHINGTON|341090|2026/479|2026-12-23T01:22:00Z|NORMAL|-|A_LUXX23KNES230122_C_KNES_20261223012340.xml",
+    "number": "2026/482",
+    "observationUtc": "2026-12-25T19:46:00Z",
+    "remarksRaw": "VA CLD OBSD IN STLT IMG MOVG APPRX 65 NM NE FM SUMMIT. A MORE ENE MVMT EXP BY T+12 HRS. MVMT AND HGT BASED ON STLT OBS AND NWP MDLS. ...BERTALAN",
+    "replaces": "WASHINGTON|341090|2026/481|2026-12-25T16:42:00Z|NORMAL|-|A_LUXX22KNES251642_C_KNES_20261225164406.xml",
     "reportStatus": "NORMAL",
-    "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX22_20261225_1044.xml"
+    "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX22_20261225_2002.xml"
    },
    "cloud": {
-    "displayable": false,
-    "displayableUntilUtc": null,
+    "displayable": true,
+    "displayableUntilUtc": "2026-12-26T01:46:00Z",
     "isEstimated": false,
     "kind": "observada",
-    "layers": [],
-    "observationAgeAtIssueMin": 18,
-    "positionMeaning": "posicao no horario da observacao, sem extrapolacao",
-    "rejectedLayerReasons": [
-     "Anel autointersectante"
+    "layers": [
+     {
+      "areaKm2": 397.294,
+      "crossesDateline": false,
+      "lower": "GND",
+      "lowerFL": 0.0,
+      "motionDeg": 45.0,
+      "polygon": [
+       [
+        19.55,
+        -97.733
+       ],
+       [
+        19.483,
+        -97.75
+       ],
+       [
+        19.433,
+        -97.767
+       ],
+       [
+        19.367,
+        -97.717
+       ],
+       [
+        19.25,
+        -97.6
+       ],
+       [
+        19.4,
+        -97.55
+       ],
+       [
+        19.5,
+        -97.633
+       ],
+       [
+        19.55,
+        -97.733
+       ]
+      ],
+      "speedKt": 45.0,
+      "upperFL": 190.0,
+      "vertices": 7
+     }
     ],
+    "observationAgeAtIssueMin": 16,
+    "positionMeaning": "posicao no horario da observacao, sem extrapolacao",
+    "rejectedLayerReasons": [],
     "status": "IDENTIFIABLE",
-    "warnings": [
-     "identificavel_sem_geometria_valida"
-    ]
+    "warnings": []
    },
-   "key": "WASHINGTON|341090|2026/480|2026-12-25T10:44:00Z|NORMAL|-|A_LUXX22KNES251044_C_KNES_20261225104630.xml",
+   "key": "WASHINGTON|341090|2026/482|2026-12-25T20:02:00Z|NORMAL|-|A_LUXX22KNES252002_C_KNES_20261225200424.xml",
    "volcano": {
     "area": "MEXICO",
     "gvp": "341090",
@@ -91,7 +132,7 @@
     "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX23_20261225_1451.xml"
    },
    "cloud": {
-    "displayable": true,
+    "displayable": false,
     "displayableUntilUtc": "2026-12-25T20:20:00Z",
     "isEstimated": true,
     "kind": "estimada",
@@ -133,7 +174,9 @@
     "positionMeaning": "posicao no horario da observacao, sem extrapolacao",
     "rejectedLayerReasons": [],
     "status": "IDENTIFIABLE",
-    "warnings": []
+    "warnings": [
+     "observacao_envelhecida"
+    ]
    },
    "key": "WASHINGTON|342090|2026/1488|2026-12-25T14:51:00Z|NORMAL|-|A_LUXX23KNES251451_C_KNES_20261225145414.xml",
    "volcano": {
@@ -161,68 +204,68 @@
    "advisory": {
     "ashEmissionEndedReported": false,
     "bulletinBBB": null,
-    "bulletinGeneratedUtc": "2026-12-25T09:37:44Z",
-    "bulletinId": "A_LUXX25KNES250935_C_KNES_20261225093744.xml",
+    "bulletinGeneratedUtc": "2026-12-25T15:22:09Z",
+    "bulletinId": "A_LUXX25KNES251520_C_KNES_20261225152209.xml",
     "centre": "WASHINGTON",
-    "eruptionDetailsRaw": "ONGOING VA EMS",
-    "expiresAtUtc": "2026-12-25T18:35:00Z",
+    "eruptionDetailsRaw": "PSBL VA EMS",
+    "expiresAtUtc": "2026-12-26T00:20:00Z",
     "expiryFallback": false,
-    "fetchedUtc": "2026-12-25T15:11:05Z",
+    "fetchedUtc": "2026-12-25T20:51:35Z",
     "forecastsIgnored": 3,
-    "infoSource": "GOES-19. VONA. NWP MODELS.",
-    "issueUtc": "2026-12-25T09:35:00Z",
+    "infoSource": "GOES-19. WEBCAM. NWP MODELS.",
+    "issueUtc": "2026-12-25T15:20:00Z",
     "nextAdvisoryNilReason": null,
     "nextAdvisoryQualifier": "before",
     "nextAdvisoryState": "programado",
-    "nextAdvisoryUtc": "2026-12-25T15:35:00Z",
+    "nextAdvisoryUtc": "2026-12-25T21:20:00Z",
     "noFurtherAdvisoryScheduled": false,
-    "number": "2026/845",
-    "observationUtc": "2026-12-25T09:10:00Z",
-    "remarksRaw": "VAA UPDATED EARLY FOR VA HGT. VA DETECTED ON STLT MOVG W OF SUMMIT. VONA INDICATES VA EMS. MDL WINDS AT FL FCST TO BACK BY T+12 HR BECMG FM MORE THE NE. ...KONON",
-    "replaces": "WASHINGTON|351060|2026/844|2026-12-25T05:37:00Z|NORMAL|-|A_LUXX25KNES250537_C_KNES_20261225053926.xml",
+    "number": "2026/846",
+    "observationUtc": "2026-12-25T14:40:00Z",
+    "remarksRaw": "VA EMS NOT OBS ON STLT OR WEBCAM DUE TO WX CLDS. EMS MAY CONT SW FM SUMMIT. SW TO WSW MVMT EXP THRU T+12 ACCORDING TO NWP MDLS. ...EVANS",
+    "replaces": "WASHINGTON|351060|2026/845|2026-12-25T09:35:00Z|NORMAL|-|A_LUXX25KNES250935_C_KNES_20261225093744.xml",
     "reportStatus": "NORMAL",
-    "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX25_20261225_0935.xml"
+    "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX25_20261225_1520.xml"
    },
    "cloud": {
     "displayable": false,
-    "displayableUntilUtc": "2026-12-25T15:10:00Z",
-    "isEstimated": false,
-    "kind": "observada",
+    "displayableUntilUtc": "2026-12-25T20:40:00Z",
+    "isEstimated": true,
+    "kind": "estimada",
     "layers": [
      {
-      "areaKm2": 79.202,
+      "areaKm2": 77.524,
       "crossesDateline": false,
       "lower": "GND",
       "lowerFL": 0.0,
       "motionDeg": 270.0,
       "polygon": [
        [
-        2.383,
-        -76.517
-       ],
-       [
-        2.283,
-        -76.517
-       ],
-       [
-        2.317,
-        -76.4
-       ],
-       [
-        2.317,
+        2.333,
         -76.383
        ],
        [
-        2.383,
-        -76.517
+        2.317,
+        -76.5
+       ],
+       [
+        2.233,
+        -76.433
+       ],
+       [
+        2.3,
+        -76.383
+       ],
+       [
+        2.333,
+        -76.383
        ]
       ],
-      "speedKt": 15.0,
-      "upperFL": 210.0,
+      "speedKt": 5.0,
+      "upperFL": 200.0,
       "vertices": 4
      }
     ],
-    "observationAgeAtIssueMin": 25,
+    "observationAgeAtIssueMin": 40,
     "positionMeaning": "posicao no horario da observacao, sem extrapolacao",
     "rejectedLayerReasons": [],
     "status": "IDENTIFIABLE",
@@ -230,7 +273,7 @@
      "observacao_envelhecida"
     ]
    },
-   "key": "WASHINGTON|351060|2026/845|2026-12-25T09:35:00Z|NORMAL|-|A_LUXX25KNES250935_C_KNES_20261225093744.xml",
+   "key": "WASHINGTON|351060|2026/846|2026-12-25T15:20:00Z|NORMAL|-|A_LUXX25KNES251520_C_KNES_20261225152209.xml",
    "volcano": {
     "area": "COLOMBIA",
     "gvp": "351060",
@@ -256,48 +299,48 @@
    "advisory": {
     "ashEmissionEndedReported": false,
     "bulletinBBB": null,
-    "bulletinGeneratedUtc": "2026-12-25T10:36:30Z",
-    "bulletinId": "A_LUXX21KNES251034_C_KNES_20261225103630.xml",
+    "bulletinGeneratedUtc": "2026-12-25T15:53:31Z",
+    "bulletinId": "A_LUXX21KNES251552_C_KNES_20261225155331.xml",
     "centre": "WASHINGTON",
-    "eruptionDetailsRaw": "VA EMS ONGOING",
-    "expiresAtUtc": "2026-12-25T19:34:00Z",
+    "eruptionDetailsRaw": "PSBL VA EMS",
+    "expiresAtUtc": "2026-12-26T00:52:00Z",
     "expiryFallback": false,
-    "fetchedUtc": "2026-12-25T15:11:05Z",
+    "fetchedUtc": "2026-12-25T20:51:35Z",
     "forecastsIgnored": 3,
     "infoSource": "GOES-19. WEBCAM. NWP MODELS.",
-    "issueUtc": "2026-12-25T10:34:00Z",
+    "issueUtc": "2026-12-25T15:52:00Z",
     "nextAdvisoryNilReason": null,
     "nextAdvisoryQualifier": "before",
     "nextAdvisoryState": "programado",
-    "nextAdvisoryUtc": "2026-12-25T16:34:00Z",
+    "nextAdvisoryUtc": "2026-12-25T21:52:00Z",
     "noFurtherAdvisoryScheduled": false,
-    "number": "2026/1372",
-    "observationUtc": "2026-12-25T10:10:00Z",
-    "remarksRaw": "VA DETECTED ON STLT MOVG W OF SUMMIT. VONA INDICATES VA EMS. MDL WINDS AT FL FCST TO BACK OVR NXT 18 HR EVENTUALLY BECMG MORE FM THE NE. ...KONON",
-    "replaces": "WASHINGTON|352010|2026/1371|2026-12-25T04:45:00Z|NORMAL|-|A_LUXX21KNES250445_C_KNES_20261225044636.xml",
+    "number": "2026/1373",
+    "observationUtc": "2026-12-25T15:00:00Z",
+    "remarksRaw": "VA EMS NOT OBS ON STLT OR WEBCAM DUE TO WX CLD CVR. EMS MAY CONT W FM SUMMIT. VA MVMT EXP TO SHFT MORE SW BY T+6 ACCORDING TO NWP MDLS. ...EVANS",
+    "replaces": "WASHINGTON|352010|2026/1372|2026-12-25T10:34:00Z|NORMAL|-|A_LUXX21KNES251034_C_KNES_20261225103630.xml",
     "reportStatus": "NORMAL",
-    "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX21_20261225_1034.xml"
+    "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX21_20261225_1552.xml"
    },
    "cloud": {
     "displayable": true,
-    "displayableUntilUtc": "2026-12-25T16:10:00Z",
-    "isEstimated": false,
-    "kind": "observada",
+    "displayableUntilUtc": "2026-12-25T21:00:00Z",
+    "isEstimated": true,
+    "kind": "estimada",
     "layers": [
      {
-      "areaKm2": 143.426,
+      "areaKm2": 98.846,
       "crossesDateline": false,
       "lower": "GND",
       "lowerFL": 0.0,
       "motionDeg": 270.0,
       "polygon": [
        [
-        0.033,
-        -77.867
+        0.0,
+        -77.783
        ],
        [
-        -0.067,
-        -77.867
+        -0.083,
+        -77.817
        ],
        [
         -0.083,
@@ -305,11 +348,11 @@
        ],
        [
         -0.067,
-        -77.667
+        -77.65
        ],
        [
-        0.033,
-        -77.867
+        0.0,
+        -77.783
        ]
       ],
       "speedKt": 5.0,
@@ -317,13 +360,13 @@
       "vertices": 4
      }
     ],
-    "observationAgeAtIssueMin": 24,
+    "observationAgeAtIssueMin": 52,
     "positionMeaning": "posicao no horario da observacao, sem extrapolacao",
     "rejectedLayerReasons": [],
     "status": "IDENTIFIABLE",
     "warnings": []
    },
-   "key": "WASHINGTON|352010|2026/1372|2026-12-25T10:34:00Z|NORMAL|-|A_LUXX21KNES251034_C_KNES_20261225103630.xml",
+   "key": "WASHINGTON|352010|2026/1373|2026-12-25T15:52:00Z|NORMAL|-|A_LUXX21KNES251552_C_KNES_20261225155331.xml",
    "volcano": {
     "area": "ECUADOR",
     "gvp": "352010",
@@ -331,10 +374,10 @@
     "gvpValid": true,
     "identity": {
      "catalogName": "Reventador",
-     "distanceKm": 0.9,
+     "distanceKm": 1.3,
      "nameMatch": true
     },
-    "lat": -0.083,
+    "lat": -0.067,
     "lon": -77.65,
     "name": "REVENTADOR 352010",
     "summit": {
@@ -349,59 +392,59 @@
    "advisory": {
     "ashEmissionEndedReported": false,
     "bulletinBBB": null,
-    "bulletinGeneratedUtc": "2026-12-25T13:29:47Z",
-    "bulletinId": "A_LUXX24KNES251326_C_KNES_20261225132947.xml",
+    "bulletinGeneratedUtc": "2026-12-25T19:23:28Z",
+    "bulletinId": "A_LUXX24KNES251921_C_KNES_20261225192328.xml",
     "centre": "WASHINGTON",
-    "eruptionDetailsRaw": "PSBL VA EMS",
-    "expiresAtUtc": "2026-12-25T22:26:00Z",
+    "eruptionDetailsRaw": "LGT VA EMS",
+    "expiresAtUtc": "2026-12-26T04:21:00Z",
     "expiryFallback": false,
-    "fetchedUtc": "2026-12-25T15:11:05Z",
+    "fetchedUtc": "2026-12-25T20:51:35Z",
     "forecastsIgnored": 3,
-    "infoSource": "GOES-19. WEBCAM. NWP MODELS.",
-    "issueUtc": "2026-12-25T13:26:00Z",
+    "infoSource": "GOES-19. VONA. NWP MODELS.",
+    "issueUtc": "2026-12-25T19:21:00Z",
     "nextAdvisoryNilReason": null,
     "nextAdvisoryQualifier": "before",
     "nextAdvisoryState": "programado",
-    "nextAdvisoryUtc": "2026-12-25T19:26:00Z",
+    "nextAdvisoryUtc": "2026-12-26T01:21:00Z",
     "noFurtherAdvisoryScheduled": false,
-    "number": "2026/948",
-    "observationUtc": "2026-12-25T12:50:00Z",
-    "remarksRaw": "VA EMS NOT OBS ON STLT OR WEBCAM DUE TO WX CLD CVR. EMS REMAIN PSBL GEN SW FM SUMMIT. MVMT TWD THE GEN SW EXP THRU T+12 ACCORDING TO NWP MDLS. ...EVANS",
-    "replaces": "WASHINGTON|352090|2026/947|2026-12-25T07:48:00Z|NORMAL|-|A_LUXX24KNES250748_C_KNES_20261225075027.xml",
+    "number": "2026/949",
+    "observationUtc": "2026-12-25T18:40:00Z",
+    "remarksRaw": "VA EMS OBSD IN STLT IMG EXTG APPRX 10 NM WSW FM SUMMIT. WSW MVMT EXP TO SHIFT NNE BY T+6 HRS, N BY T+12 HRS, AND ENE BY T+18 HRS. LOW CONF IN FCST DUE TO LGT AND VRBL WINDS. MVMT AND HGT BASED ON VONA, STLT OBS AND NWP MDLS. ...BERTALAN",
+    "replaces": "WASHINGTON|352090|2026/948|2026-12-25T13:26:00Z|NORMAL|-|A_LUXX24KNES251326_C_KNES_20261225132947.xml",
     "reportStatus": "NORMAL",
-    "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX24_20261225_1326.xml"
+    "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX24_20261225_1921.xml"
    },
    "cloud": {
     "displayable": true,
-    "displayableUntilUtc": "2026-12-25T18:50:00Z",
-    "isEstimated": true,
-    "kind": "estimada",
+    "displayableUntilUtc": "2026-12-26T00:40:00Z",
+    "isEstimated": false,
+    "kind": "observada",
     "layers": [
      {
-      "areaKm2": 100.057,
+      "areaKm2": 119.759,
       "crossesDateline": false,
       "lower": "GND",
       "lowerFL": 0.0,
       "motionDeg": 225.0,
       "polygon": [
        [
-        -1.984,
+        -2.0,
         -78.333
        ],
        [
-        -2.067,
-        -78.433
+        -2.033,
+        -78.517
        ],
        [
-        -2.1,
-        -78.3
+        -2.117,
+        -78.467
        ],
        [
-        -1.984,
-        -78.317
+        -2.017,
+        -78.333
        ],
        [
-        -1.984,
+        -2.0,
         -78.333
        ]
       ],
@@ -410,13 +453,13 @@
       "vertices": 4
      }
     ],
-    "observationAgeAtIssueMin": 36,
+    "observationAgeAtIssueMin": 41,
     "positionMeaning": "posicao no horario da observacao, sem extrapolacao",
     "rejectedLayerReasons": [],
     "status": "IDENTIFIABLE",
     "warnings": []
    },
-   "key": "WASHINGTON|352090|2026/948|2026-12-25T13:26:00Z|NORMAL|-|A_LUXX24KNES251326_C_KNES_20261225132947.xml",
+   "key": "WASHINGTON|352090|2026/949|2026-12-25T19:21:00Z|NORMAL|-|A_LUXX24KNES251921_C_KNES_20261225192328.xml",
    "volcano": {
     "area": "ECUADOR",
     "gvp": "352090",
@@ -440,54 +483,6 @@
   }
  },
  "closed": [
-  {
-   "closedAtUtc": "2026-12-23T18:12:16Z",
-   "issueUtc": "2026-12-23T06:20:00Z",
-   "key": "WASHINGTON|352010|2026/1363|2026-12-23T06:20:00Z|NORMAL|-|A_LUXX21KNES230620_C_KNES_20261223062212.xml",
-   "reason": "expirado",
-   "volcano": "REVENTADOR 352010",
-   "volcanoKey": "352010"
-  },
-  {
-   "closedAtUtc": "2026-12-23T18:12:16Z",
-   "issueUtc": "2026-12-23T09:29:00Z",
-   "key": "WASHINGTON|352090|2026/939|2026-12-23T09:29:00Z|NORMAL|-|A_LUXX24KNES230929_C_KNES_20261223093129.xml",
-   "reason": "substituido",
-   "volcano": "SANGAY 352090",
-   "volcanoKey": "352090"
-  },
-  {
-   "closedAtUtc": "2026-12-23T18:12:16Z",
-   "issueUtc": "2026-12-23T10:37:00Z",
-   "key": "WASHINGTON|342090|2026/1479|2026-12-23T10:37:00Z|NORMAL|-|A_LUXX22KNES231037_C_KNES_20261223103936.xml",
-   "reason": "substituido",
-   "volcano": "FUEGO 342090",
-   "volcanoKey": "342090"
-  },
-  {
-   "closedAtUtc": "2026-12-23T18:12:16Z",
-   "issueUtc": "2026-12-23T10:45:00Z",
-   "key": "WASHINGTON|351060|2026/836|2026-12-23T10:45:00Z|NORMAL|-|A_LUXX25KNES231045_C_KNES_20261223104756.xml",
-   "reason": "substituido",
-   "volcano": "PURACE 351060",
-   "volcanoKey": "351060"
-  },
-  {
-   "closedAtUtc": "2026-12-23T18:12:16Z",
-   "issueUtc": "2026-12-23T16:43:00Z",
-   "key": "WASHINGTON|351060|2026/837|2026-12-23T16:43:00Z|NORMAL|-|A_LUXX25KNES231643_C_KNES_20261223164457.xml",
-   "reason": "serie_encerrada",
-   "volcano": "PURACE 351060",
-   "volcanoKey": "351060"
-  },
-  {
-   "closedAtUtc": "2026-12-23T18:12:16Z",
-   "issueUtc": "2026-12-23T11:57:00Z",
-   "key": "WASHINGTON|352010|2026/1364|2026-12-23T11:57:00Z|NORMAL|-|A_LUXX21KNES231157_C_KNES_20261223120024.xml",
-   "reason": "substituido",
-   "volcano": "REVENTADOR 352010",
-   "volcanoKey": "352010"
-  },
   {
    "closedAtUtc": "2026-12-23T23:29:47Z",
    "issueUtc": "2026-12-23T15:07:00Z",
@@ -823,30 +818,70 @@
    "reason": "substituido",
    "volcano": "FUEGO 342090",
    "volcanoKey": "342090"
+  },
+  {
+   "closedAtUtc": "2026-12-25T20:51:35Z",
+   "issueUtc": "2026-12-25T10:44:00Z",
+   "key": "WASHINGTON|341090|2026/480|2026-12-25T10:44:00Z|NORMAL|-|A_LUXX22KNES251044_C_KNES_20261225104630.xml",
+   "reason": "expirado",
+   "volcano": "POPOCATEPETL 341090",
+   "volcanoKey": "341090"
+  },
+  {
+   "closedAtUtc": "2026-12-25T20:51:35Z",
+   "issueUtc": "2026-12-25T09:35:00Z",
+   "key": "WASHINGTON|351060|2026/845|2026-12-25T09:35:00Z|NORMAL|-|A_LUXX25KNES250935_C_KNES_20261225093744.xml",
+   "reason": "expirado",
+   "volcano": "PURACE 351060",
+   "volcanoKey": "351060"
+  },
+  {
+   "closedAtUtc": "2026-12-25T20:51:35Z",
+   "issueUtc": "2026-12-25T10:34:00Z",
+   "key": "WASHINGTON|352010|2026/1372|2026-12-25T10:34:00Z|NORMAL|-|A_LUXX21KNES251034_C_KNES_20261225103630.xml",
+   "reason": "expirado",
+   "volcano": "REVENTADOR 352010",
+   "volcanoKey": "352010"
+  },
+  {
+   "closedAtUtc": "2026-12-25T20:51:35Z",
+   "issueUtc": "2026-12-25T13:26:00Z",
+   "key": "WASHINGTON|352090|2026/948|2026-12-25T13:26:00Z|NORMAL|-|A_LUXX24KNES251326_C_KNES_20261225132947.xml",
+   "reason": "substituido",
+   "volcano": "SANGAY 352090",
+   "volcanoKey": "352090"
+  },
+  {
+   "closedAtUtc": "2026-12-25T20:51:35Z",
+   "issueUtc": "2026-12-25T16:42:00Z",
+   "key": "WASHINGTON|341090|2026/481|2026-12-25T16:42:00Z|NORMAL|-|A_LUXX22KNES251642_C_KNES_20261225164406.xml",
+   "reason": "substituido",
+   "volcano": "POPOCATEPETL 341090",
+   "volcanoKey": "341090"
   }
  ],
  "collector": {
   "counts": {
-   "accepted": 7,
+   "accepted": 5,
    "active": 5,
    "closed": 0,
    "conflicts": 0,
-   "downloaded": 7,
+   "downloaded": 5,
    "duplicates": 0,
-   "expired": 4,
-   "found": 25,
+   "expired": 3,
+   "found": 21,
    "notStartedBudget": 0,
    "older": 0,
    "pendingRetry": 0,
    "rejectedAdvisories": 0,
    "rejectedPermanent": 0
   },
-  "elapsedSeconds": 1.96,
+  "elapsedSeconds": 2.55,
   "error": null,
-  "lastAttemptUtc": "2026-12-25T15:11:05Z",
-  "lastSuccessUtc": "2026-12-25T15:11:05Z",
-  "newestActiveIssueUtc": "2026-12-25T14:51:00Z",
-  "oldestActiveIssueUtc": "2026-12-25T09:35:00Z",
+  "lastAttemptUtc": "2026-12-25T20:51:35Z",
+  "lastSuccessUtc": "2026-12-25T20:51:35Z",
+  "newestActiveIssueUtc": "2026-12-25T20:02:00Z",
+  "oldestActiveIssueUtc": "2026-12-25T14:51:00Z",
   "result": "OK"
  },
  "conflicts": {},
@@ -864,13 +899,13 @@
   },
   "341090": {
    "bulletinBBB": null,
-   "bulletinGeneratedUtc": "2026-12-25T10:46:30Z",
+   "bulletinGeneratedUtc": "2026-12-25T20:04:24Z",
    "closing": false,
-   "expiresAtUtc": "2026-12-25T19:44:00Z",
-   "issueUtc": "2026-12-25T10:44:00Z",
-   "key": "WASHINGTON|341090|2026/480|2026-12-25T10:44:00Z|NORMAL|-|A_LUXX22KNES251044_C_KNES_20261225104630.xml",
+   "expiresAtUtc": "2026-12-26T05:02:00Z",
+   "issueUtc": "2026-12-25T20:02:00Z",
+   "key": "WASHINGTON|341090|2026/482|2026-12-25T20:02:00Z|NORMAL|-|A_LUXX22KNES252002_C_KNES_20261225200424.xml",
    "reportStatus": "NORMAL",
-   "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX22_20261225_1044.xml"
+   "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX22_20261225_2002.xml"
   },
   "342030": {
    "bulletinBBB": null,
@@ -894,33 +929,33 @@
   },
   "351060": {
    "bulletinBBB": null,
-   "bulletinGeneratedUtc": "2026-12-25T09:37:44Z",
+   "bulletinGeneratedUtc": "2026-12-25T15:22:09Z",
    "closing": false,
-   "expiresAtUtc": "2026-12-25T18:35:00Z",
-   "issueUtc": "2026-12-25T09:35:00Z",
-   "key": "WASHINGTON|351060|2026/845|2026-12-25T09:35:00Z|NORMAL|-|A_LUXX25KNES250935_C_KNES_20261225093744.xml",
+   "expiresAtUtc": "2026-12-26T00:20:00Z",
+   "issueUtc": "2026-12-25T15:20:00Z",
+   "key": "WASHINGTON|351060|2026/846|2026-12-25T15:20:00Z|NORMAL|-|A_LUXX25KNES251520_C_KNES_20261225152209.xml",
    "reportStatus": "NORMAL",
-   "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX25_20261225_0935.xml"
+   "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX25_20261225_1520.xml"
   },
   "352010": {
    "bulletinBBB": null,
-   "bulletinGeneratedUtc": "2026-12-25T10:36:30Z",
+   "bulletinGeneratedUtc": "2026-12-25T15:53:31Z",
    "closing": false,
-   "expiresAtUtc": "2026-12-25T19:34:00Z",
-   "issueUtc": "2026-12-25T10:34:00Z",
-   "key": "WASHINGTON|352010|2026/1372|2026-12-25T10:34:00Z|NORMAL|-|A_LUXX21KNES251034_C_KNES_20261225103630.xml",
+   "expiresAtUtc": "2026-12-26T00:52:00Z",
+   "issueUtc": "2026-12-25T15:52:00Z",
+   "key": "WASHINGTON|352010|2026/1373|2026-12-25T15:52:00Z|NORMAL|-|A_LUXX21KNES251552_C_KNES_20261225155331.xml",
    "reportStatus": "NORMAL",
-   "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX21_20261225_1034.xml"
+   "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX21_20261225_1552.xml"
   },
   "352090": {
    "bulletinBBB": null,
-   "bulletinGeneratedUtc": "2026-12-25T13:29:47Z",
+   "bulletinGeneratedUtc": "2026-12-25T19:23:28Z",
    "closing": false,
-   "expiresAtUtc": "2026-12-25T22:26:00Z",
-   "issueUtc": "2026-12-25T13:26:00Z",
-   "key": "WASHINGTON|352090|2026/948|2026-12-25T13:26:00Z|NORMAL|-|A_LUXX24KNES251326_C_KNES_20261225132947.xml",
+   "expiresAtUtc": "2026-12-26T04:21:00Z",
+   "issueUtc": "2026-12-25T19:21:00Z",
+   "key": "WASHINGTON|352090|2026/949|2026-12-25T19:21:00Z|NORMAL|-|A_LUXX24KNES251921_C_KNES_20261225192328.xml",
    "reportStatus": "NORMAL",
-   "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX24_20261225_1326.xml"
+   "xmlUrl": "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX24_20261225_1921.xml"
   }
  },
  "pending": {},
@@ -1726,6 +1761,13 @@
    ],
    "result": "lido"
   },
+  "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX21_20261225_1552.xml": {
+   "atUtc": "2026-12-25T20:51:35Z",
+   "keys": [
+    "WASHINGTON|352010|2026/1373|2026-12-25T15:52:00Z|NORMAL|-|A_LUXX21KNES251552_C_KNES_20261225155331.xml"
+   ],
+   "result": "lido"
+  },
   "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX22_20261210_1251.xml": {
    "atUtc": "2026-12-11T04:44:51Z",
    "keys": [
@@ -2178,6 +2220,20 @@
    "atUtc": "2026-12-25T15:11:05Z",
    "keys": [
     "WASHINGTON|341090|2026/480|2026-12-25T10:44:00Z|NORMAL|-|A_LUXX22KNES251044_C_KNES_20261225104630.xml"
+   ],
+   "result": "lido"
+  },
+  "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX22_20261225_1642.xml": {
+   "atUtc": "2026-12-25T20:51:35Z",
+   "keys": [
+    "WASHINGTON|341090|2026/481|2026-12-25T16:42:00Z|NORMAL|-|A_LUXX22KNES251642_C_KNES_20261225164406.xml"
+   ],
+   "result": "lido"
+  },
+  "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX22_20261225_2002.xml": {
+   "atUtc": "2026-12-25T20:51:35Z",
+   "keys": [
+    "WASHINGTON|341090|2026/482|2026-12-25T20:02:00Z|NORMAL|-|A_LUXX22KNES252002_C_KNES_20261225200424.xml"
    ],
    "result": "lido"
   },
@@ -2797,6 +2853,13 @@
    ],
    "result": "lido"
   },
+  "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX24_20261225_1921.xml": {
+   "atUtc": "2026-12-25T20:51:35Z",
+   "keys": [
+    "WASHINGTON|352090|2026/949|2026-12-25T19:21:00Z|NORMAL|-|A_LUXX24KNES251921_C_KNES_20261225192328.xml"
+   ],
+   "result": "lido"
+  },
   "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX25_20261210_1447.xml": {
    "atUtc": "2026-12-11T04:44:51Z",
    "keys": [
@@ -3123,6 +3186,13 @@
    "atUtc": "2026-12-25T15:11:05Z",
    "keys": [
     "WASHINGTON|351060|2026/845|2026-12-25T09:35:00Z|NORMAL|-|A_LUXX25KNES250935_C_KNES_20261225093744.xml"
+   ],
+   "result": "lido"
+  },
+  "https://prod-east-goes.woc.noaa.gov/products/atmosphere/vaac/volcanoes/xml_files/FVXX25_20261225_1520.xml": {
+   "atUtc": "2026-12-25T20:51:35Z",
+   "keys": [
+    "WASHINGTON|351060|2026/846|2026-12-25T15:20:00Z|NORMAL|-|A_LUXX25KNES251520_C_KNES_20261225152209.xml"
    ],
    "result": "lido"
   }
