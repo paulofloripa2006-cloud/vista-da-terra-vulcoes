@@ -9,11 +9,13 @@ Saída (branch pressao-data, sempre só a rodada mais recente — sem crescer o 
   icon/AAAAMMDDHH.json   isóbaras e centros por hora válida (ICON)
   gfs/AAAAMMDDHH.json    idem (GFS, reserva)
   comparacao.json        ICON × GFS e ICON 0,25° × grade grossa (~4°, como a das lives atuais)
+  campo/icon|gfs/AAAAMMDDHH.bin   campo horário (mesmo que gera as isóbaras), só da rodada atual; ver salva_campo
+  campo/icon|gfs/relevo.bin       altitude usada para interromper isóbaras e centros (ICON)
   latencias.json         histórico das latências medidas (últimas 120 rodadas)
   preview.png            figura de conferência (ICON, hora válida mais próxima de agora)
   cache/pesos_icon.npz   pesos de interpolação (reaproveitados entre rodadas)
 """
-import bz2, io, json, math, os, sys, time, datetime as dt
+import bz2, gzip, io, json, math, os, sys, time, datetime as dt
 import numpy as np
 import requests
 from scipy.spatial import cKDTree
@@ -33,7 +35,7 @@ GFS_URL = ('https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25_1hr.pl?dir=%2Fg
            '&var_PRMSL=on&lev_mean_sea_level=on&subregion=&toplat=17&leftlon=229&rightlon=360&bottomlat=-64')
 S = requests.Session(); S.headers['User-Agent'] = 'VistaDaTerra-pressao/0.1 (GitHub Actions; contato via repositorio)'
 LOG = []
-VERSAO = 'F0.7'
+VERSAO = 'F0.8'
 
 
 def log(*a):
@@ -220,6 +222,26 @@ def produto(p, hs, modelo, run, f, extra):
             'centros': centros(ps, hs), 'isobaras': isobaras(ps, hs), **extra}, ps
 
 
+def salva_campo(modelo, nome, a, esc, base, **info):
+    """Campo numérico compacto: gzip( cabeçalho JSON + '\\n' + int16 LE por linhas, com diferença entre colunas ).
+    valor = base + inteiro / esc. Grade LAT×LON do coletor (N→S, O→L)."""
+    z = np.round((np.asarray(a, dtype=np.float64) - base) * esc).astype(np.int32)
+    if not np.isfinite(a).all() or np.abs(z).max() > 16000: raise ValueError('campo fora da faixa')
+    d = np.diff(z, axis=1, prepend=0).astype('<i2')
+    cab = {'modelo': modelo, 'ny': LAT.size, 'nx': LON.size, 'lat0': float(LAT[0]), 'lon0': float(LON[0]), 'passo': 0.25, 'esc': esc, 'base': base, **info}
+    q = os.path.join(OUT, 'campo', modelo, nome + '.bin'); os.makedirs(os.path.dirname(q), exist_ok=True)
+    with open(q, 'wb') as f: f.write(gzip.compress(json.dumps(cab, separators=(',', ':')).encode() + b'\n' + d.tobytes(), 9, mtime=0))
+
+
+def tenta_campo(modelo, prod, ps):
+    """Acréscimo opcional: se falhar, os produtos existentes seguem normalmente."""
+    try:
+        salva_campo(modelo, prod['valido_utc'][:13].replace('-', '').replace('T', ''), ps, 50, 1013, rodada=prod['rodada'], valido_utc=prod['valido_utc'])
+        return [prod['valido_utc']]
+    except Exception as e:
+        log('  campo', modelo, prod['valido_utc'], str(e)[:120]); return []
+
+
 def rodada_disponivel(modelo, agora):
     """Rodada mais recente cujo passo f012 já existe (HEAD). Mede a latência pelo Last-Modified do f000."""
     base = agora.replace(minute=0, second=0, microsecond=0, hour=agora.hour // 6 * 6)
@@ -256,7 +278,7 @@ def main():
     # ---- ICON ----
     if run_i:
         os.makedirs(os.path.join(OUT, 'icon'), exist_ok=True)
-        bytes_tot = 0; uuid = ''; idx = w = hs = None; recalc = False; horas = []
+        bytes_tot = 0; uuid = ''; idx = w = hs = None; recalc = False; horas = []; campos = []
         for f in HORAS:
             r = get(icon_url(run_i, f))
             if r is None: log('  ICON sem f%03d' % f); continue
@@ -267,9 +289,12 @@ def main():
             p = (v[idx] * w).sum(1).reshape(LAT.size, LON.size) / 100.0
             prod, ps = produto(p, hs, 'ICON Global (DWD)', run_i, f, {'interpolacao': 'IDW 3 vizinhos da grade icosaédrica (~13 km)'})
             jsave(f"icon/{prod['valido_utc'][:13].replace('-', '').replace('T', '')}.json", prod)
-            campos_icon[f] = (ps, prod); horas.append(prod['valido_utc'])
+            campos_icon[f] = (ps, prod); horas.append(prod['valido_utc']); campos += tenta_campo('icon', prod, ps)
+        try:
+            if hs is not None: salva_campo('icon', 'relevo', hs, 1, 0)
+        except Exception as e: log('  relevo:', str(e)[:120]); campos = []
         novo['icon'] = {'rodada': run_i, 'latencia': lat_i, 'horas_validas': horas, 'mb_baixados': round(bytes_tot / 1048576, 1),
-                        'pesos': 'recalculados' if recalc else 'reaproveitados', 'grade_uuid': uuid}
+                        'pesos': 'recalculados' if recalc else 'reaproveitados', 'grade_uuid': uuid, 'campos': campos}
         for f, (ps, prod) in campos_icon.items():
             comp['icon_x_grossa'].append({'valido_utc': prod['valido_utc'], 'pares': pareia(prod['centros'], grossa(ps))})
     elif st.get('icon'): novo['icon'] = st['icon']
@@ -277,13 +302,13 @@ def main():
     hs_icon = hs if run_i else None
     if run_g:
         os.makedirs(os.path.join(OUT, 'gfs'), exist_ok=True)
-        bytes_tot = 0; horas = []
+        bytes_tot = 0; horas = []; campos = []
         for f in HORAS:
             g, nb = gfs_campo(run_g, f)
             if g is None: log('  GFS sem f%03d' % f); continue
             bytes_tot += nb
             prod, ps = produto(g, None, 'GFS 0,25° (NOAA)', run_g, f, {'interpolacao': 'grade nativa 0,25°'})
-            jsave(f"gfs/{prod['valido_utc'][:13].replace('-', '').replace('T', '')}.json", prod); horas.append(prod['valido_utc'])
+            jsave(f"gfs/{prod['valido_utc'][:13].replace('-', '').replace('T', '')}.json", prod); horas.append(prod['valido_utc']); campos += tenta_campo('gfs', prod, ps)
             for fi, (psi, pi) in campos_icon.items():
                 if pi['valido_utc'] == prod['valido_utc']:
                     d = psi - ps; m = np.isfinite(d); mb = m & (hs_icon < 500) if hs_icon is not None else m
@@ -291,7 +316,7 @@ def main():
                                                'rms_hpa': round(float(np.sqrt((d[m] ** 2).mean())), 2),
                                                'rms_abaixo_500m_hpa': round(float(np.sqrt((d[mb] ** 2).mean())), 2),
                                                'pares': pareia(pi['centros'], prod['centros'], lim=500)})
-        novo['gfs'] = {'rodada': run_g, 'latencia': lat_g, 'horas_validas': horas, 'mb_baixados': round(bytes_tot / 1048576, 2)}
+        novo['gfs'] = {'rodada': run_g, 'latencia': lat_g, 'horas_validas': horas, 'mb_baixados': round(bytes_tot / 1048576, 2), 'campos': campos}
     elif st.get('gfs'): novo['gfs'] = st['gfs']
     try: os.remove(os.path.join(OUT, 'cache', 'diag_campos.npz'))
     except Exception: pass
@@ -309,6 +334,10 @@ def main():
         if os.path.isdir(d) and keep:
             for fn in os.listdir(d):
                 if fn.endswith('.json') and fn not in keep: os.remove(os.path.join(d, fn))
+        d = os.path.join(OUT, 'campo', m); fica = {h[:13].replace('-', '').replace('T', '') + '.bin' for h in novo.get(m, {}).get('campos', [])} | {'relevo.bin'}
+        if os.path.isdir(d):
+            for fn in os.listdir(d):
+                if fn not in fica: os.remove(os.path.join(d, fn))
     novo['duracao_s'] = round(time.time() - t0, 1); novo['log'] = LOG[-40:]
     jsave('latest.json', novo)
     # ---- figura de conferência ----
