@@ -10,12 +10,13 @@ Saída (branch pressao-data, sempre só a rodada mais recente — sem crescer o 
   gfs/AAAAMMDDHH.json    idem (GFS, reserva)
   comparacao.json        ICON × GFS e ICON 0,25° × grade grossa (~4°, como a das lives atuais)
   campo/icon|gfs/AAAAMMDDHH.bin   campo horário (mesmo que gera as isóbaras), só da rodada atual; ver salva_campo
+  campo/icon_ant/AAAAMMDDHH.bin   campos da rodada anterior do ICON (só uma), para sequências que a rodada nova ainda não cobre
   campo/icon|gfs/relevo.bin       altitude usada para interromper isóbaras e centros (ICON)
   latencias.json         histórico das latências medidas (últimas 120 rodadas)
   preview.png            figura de conferência (ICON, hora válida mais próxima de agora)
   cache/pesos_icon.npz   pesos de interpolação (reaproveitados entre rodadas)
 """
-import bz2, gzip, io, json, math, os, sys, time, datetime as dt
+import bz2, gzip, io, json, math, os, shutil, sys, time, datetime as dt
 import numpy as np
 import requests
 from scipy.spatial import cKDTree
@@ -35,7 +36,7 @@ GFS_URL = ('https://nomads.ncep.noaa.gov/cgi-bin/filter_gfs_0p25_1hr.pl?dir=%2Fg
            '&var_PRMSL=on&lev_mean_sea_level=on&subregion=&toplat=17&leftlon=229&rightlon=360&bottomlat=-64')
 S = requests.Session(); S.headers['User-Agent'] = 'VistaDaTerra-pressao/0.1 (GitHub Actions; contato via repositorio)'
 LOG = []
-VERSAO = 'F0.8'
+VERSAO = 'F0.9'
 
 
 def log(*a):
@@ -242,6 +243,21 @@ def tenta_campo(modelo, prod, ps):
         log('  campo', modelo, prod['valido_utc'], str(e)[:120]); return []
 
 
+def guarda_anterior(st, run):
+    """Antes de gravar uma rodada nova do ICON, passa os campos da atual para campo/icon_ant (substitui a anterior)."""
+    v = st.get('icon') or {}
+    if not v.get('campos') or v.get('rodada') == run: return st.get('icon_ant')
+    try:
+        a, b = os.path.join(OUT, 'campo', 'icon'), os.path.join(OUT, 'campo', 'icon_ant')
+        shutil.rmtree(b, ignore_errors=True); os.makedirs(b); ok = []
+        for h in v['campos']:
+            n = h[:13].replace('-', '').replace('T', '') + '.bin'
+            if os.path.exists(os.path.join(a, n)): shutil.copyfile(os.path.join(a, n), os.path.join(b, n)); ok.append(h)
+        return {'rodada': v['rodada'], 'campos': ok}
+    except Exception as e:
+        log('  rodada anterior:', str(e)[:120]); return None
+
+
 def rodada_disponivel(modelo, agora):
     """Rodada mais recente cujo passo f012 já existe (HEAD). Mede a latência pelo Last-Modified do f000."""
     base = agora.replace(minute=0, second=0, microsecond=0, hour=agora.hour // 6 * 6)
@@ -275,6 +291,8 @@ def main():
     novo = {'versao': VERSAO, 'gerado_utc': agora.strftime('%Y-%m-%dT%H:%MZ'), 'fase': '0 (teste; nenhuma live lê este arquivo)', 'grade': '0,25° 16N–63S / 130W–0°'}
     comp = {'icon_x_gfs': [], 'icon_x_grossa': []}
     campos_icon = {}
+    ant = guarda_anterior(st, run_i) if run_i else st.get('icon_ant')
+    if ant: novo['icon_ant'] = ant
     # ---- ICON ----
     if run_i:
         os.makedirs(os.path.join(OUT, 'icon'), exist_ok=True)
